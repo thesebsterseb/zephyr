@@ -126,7 +126,7 @@ __attribute__((optimize(0))) void setup(void)
 
 	/* Poll if the DTR (Data Terminal Ready) flag was set, and only then continue. */
 	while (!dtr) {
-		printk("Waiting for DTR flag...\n");
+		//printk("Waiting for DTR flag...\n"); // Just a debug message
 
 		uart_line_ctrl_get(dev, UART_LINE_CTRL_DTR, &dtr);
 		/* Toggle LED until DTR flag was set. */
@@ -224,7 +224,7 @@ __attribute__((optimize(0))) void setup(void)
 		return;
 	}
 
-	printk("Ready to start inference\n");
+	printk("Ready for inference\n");
 	k_sleep(K_MSEC(2000)); // Waiting to flush the usb uart buffer and send all the output on the terminal!
 	//MicroPrintf("Micro Printf\n");
 
@@ -233,8 +233,6 @@ __attribute__((optimize(0))) void setup(void)
 	while (1) {
 		if (uart_poll_in(dev, &data) == 0) {
 			if (data == 's') {
-				printk("now invoking...\n");
-				k_sleep(K_MSEC(500));
 				printk("Start message received\n");
 				k_sleep(K_MSEC(2000));
 				int64_t all_times = 0;
@@ -253,7 +251,7 @@ __attribute__((optimize(0))) void setup(void)
 				time_stamp = k_uptime_get(); // current system uptime as time stamp
 				// printk("Time set!\n");
 				// k_sleep(K_MSEC(500));
-				printk("Starting invoke of model!\n");
+				printk("Invoking the model!\n");
 				k_sleep(K_MSEC(500));
 				TfLiteStatus invoke_status = interpreter->Invoke(); //Running the model
 				// printk("After invoke!\n");

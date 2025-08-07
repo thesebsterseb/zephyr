@@ -1,0 +1,28 @@
+&arduino_header {
+    status = "disabled";
+};
+
+&spi4 {
+    status = "disabled";
+};
+&spi4 {
+    status = "disabled";
+};
+
+/ {
+    pinctrl: pin-controller {
+        spi4_default: spi4_default {
+            group1 {
+                /* Override with no pins */
+                psels = <>;
+            };
+        };
+
+        spi4_sleep: spi4_sleep {
+            group1 {
+                psels = <>;
+            };
+        };
+    };
+};
+
