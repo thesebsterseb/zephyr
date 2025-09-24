@@ -20,6 +20,9 @@
 		zephyr,sram-non-secure-partition = &sram0_ns;
 		zephyr,boot-mode = &boot_mode0;
 	};
+
+
+
 };
 
 &gpregret1 {

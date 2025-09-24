@@ -4,36 +4,38 @@
 #include <zephyr/kernel.h>
 #include <zephyr/sys/printk.h>
 
-#define GPIO_PIN 12
-#define GPIO_PORT "GPIO_1"  // P0.13 is on GPIO_0
+// #define GPIO_PIN 15
+// #define GPIO_PORT "GPIO_1"  // P1.15
 // #define GPIO_PIN 3
 // #define GPIO_PORT "GPIO_1"  // On nRF5340 DK, GPIO 13 is on port 0
 
+#define INFERENCE_GPIO_NODE DT_ALIAS(gpioinferencepin)
+
+static const struct gpio_dt_spec gpioinferencepin = GPIO_DT_SPEC_GET(INFERENCE_GPIO_NODE, gpios);
+
 int main(void)
 {
-    const struct device *gpio_dev;
     int ret;
 
-    gpio_dev = device_get_binding(GPIO_PORT);
-    if (gpio_dev == NULL) {
-        printk("Error: failed to bind to GPIO device %s\n", GPIO_PORT);
-        return 0;
-    }
+	if (!gpio_is_ready_dt(&gpioinferencepin)) {
+		return 0;
+	}
+	ret = gpio_pin_configure_dt(&gpioinferencepin, GPIO_OUTPUT_ACTIVE);
 
-    ret = gpio_pin_configure(gpio_dev, GPIO_PIN, GPIO_OUTPUT);
-    if (ret != 0) {
-        printk("Error %d: failed to configure pin %d\n", ret, GPIO_PIN);
-        return 0;
-    }
+
+	if (ret < 0) {
+		return 0;
+	}
 
     while (1) {
         // Set pin high for 1 second
-        gpio_pin_set(gpio_dev, GPIO_PIN, 1);
+        ret = gpio_pin_set_dt(&gpioinferencepin,1);
         k_sleep(K_SECONDS(1));
 
         // Set pin low for 2 seconds
-        gpio_pin_set(gpio_dev, GPIO_PIN, 0);
+        ret =  gpio_pin_set_dt(&gpioinferencepin,0);
         k_sleep(K_SECONDS(2));
+
     }
 
     return 0;

@@ -1,28 +1,16 @@
-&arduino_header {
-    status = "disabled";
-};
+/{
+    
+    leds {
 
-&spi4 {
-    status = "disabled";
-};
-&spi4 {
-    status = "disabled";
-};
+		gpioinferencepin: gpioinferencepin {
+			gpios = <&gpio0 27 0>;
+			label = "GPIO Output";
+		};
+	};
 
-/ {
-    pinctrl: pin-controller {
-        spi4_default: spi4_default {
-            group1 {
-                /* Override with no pins */
-                psels = <>;
-            };
-        };
+	aliases {
+		gpioinferencepin = &gpioinferencepin;
 
-        spi4_sleep: spi4_sleep {
-            group1 {
-                psels = <>;
-            };
-        };
-    };
+	};
+
 };
-

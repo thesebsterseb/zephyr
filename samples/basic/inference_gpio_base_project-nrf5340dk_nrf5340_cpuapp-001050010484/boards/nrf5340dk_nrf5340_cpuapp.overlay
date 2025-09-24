@@ -1,0 +1,16 @@
+/{
+    
+    leds {
+
+		gpioinferencepin: gpioinferencepin {
+			gpios = <&gpio0 27 0>;
+			label = "GPIO Output";
+		};
+	};
+
+	aliases {
+		gpioinferencepin = &gpioinferencepin;
+
+	};
+
+};

@@ -1,0 +1,10 @@
+/ {
+    inferencegpio: inferencegpio {
+        gpios = <&gpio0 27 0>;
+        label = "GPIO Output";
+    };
+
+    aliases {
+        inferencegpio = &inferencegpio;
+    };
+};
